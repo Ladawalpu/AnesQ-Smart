@@ -1,4 +1,4 @@
-const V='cabinet-v4';
+const V='cabinet-v5';
 const SHELL=['./','index.html','config.js','seed.json','manifest.webmanifest','icons/icon-192.png','icons/logo.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cabinet-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

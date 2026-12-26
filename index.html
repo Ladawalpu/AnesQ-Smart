@@ -28,10 +28,6 @@ header h1{font-size:1.15rem;font-weight:600;margin:0;flex:1;line-height:1.35}
 .q{width:100%;margin-top:10px;height:46px;border:0;border-radius:10px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
 main{padding:14px 16px}
 .note{background:var(--fixb);color:#5c4000;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:.95rem}
-.sum{display:flex;gap:16px;align-items:baseline;margin:2px 0 12px;flex-wrap:wrap}
-.sum b{font:600 1.9rem/1 Prompt,sans-serif}
-.sum span{color:var(--mute)}
-.lnk{background:none;border:0;padding:8px 0;color:var(--steel);text-decoration:underline;text-underline-offset:3px;font-family:inherit}
 /* ตัวตู้ */
 .c0{--a:#ffe684;--b:#ffd54a;--e:#d99a00}.c1{--a:#cda9f2;--b:#b385e6;--e:#7d4fb8}.c2{--a:#93d8ff;--b:#62bff7;--e:#1f7fc0}.c3{--a:#ffc0d2;--b:#ff9cb9;--e:#d2577f}
 .cab{background:var(--edge);padding:8px;border:7px solid #08a79c;outline:2.5px solid var(--edge);outline-offset:-1px;border-radius:14px;display:grid;gap:7px}
@@ -39,7 +35,6 @@ main{padding:14px 16px}
 .lab{background:#fffdf4;color:var(--ink);border-radius:4px;padding:6px 10px;border:1.5px solid var(--edge);font-weight:600;line-height:1.35;justify-self:start}
 .dw small{font:.9rem Sarabun,sans-serif;color:var(--ink)}
 .hd{width:50px;height:18px;border-radius:6px;background:linear-gradient(#ff9a5c,var(--handle));border:2px solid var(--edge);justify-self:end}
-.pc{font-weight:600;justify-self:end}
 /* แฟ้ม */
 .fd{margin:0 0 14px}
 .tab{background:linear-gradient(var(--a),var(--b));border:1px solid var(--e);border-bottom:0;border-radius:10px 10px 0 0;padding:9px 12px;display:flex;gap:8px;align-items:center}
@@ -75,17 +70,13 @@ dt{color:var(--mute);font-size:.9rem}dd{margin:0}
 .hero{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 0;margin:0 0 16px;text-align:center}
 .hero img{width:min(72%,300px);height:auto;display:block;margin:auto}
 .cab{grid-template-columns:1fr 1fr}
-.dw{grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto auto;min-height:166px;padding:12px;gap:8px;border-radius:8px;align-items:start}
+.dw{grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;min-height:128px;padding:12px;gap:8px;border-radius:8px;align-items:start}
 .dw .no{font:600 1.9rem/1 Prompt,sans-serif;background:#fffdf4;border:2px solid var(--edge);border-radius:8px;width:46px;height:44px;display:grid;place-items:center}
 .dw .hd{align-self:center}
 .dw .nm{grid-column:1/-1;font-weight:600;line-height:1.4}
-.pg{grid-column:1/-1;height:8px;border-radius:5px;background:#fffdf4;border:1.5px solid var(--edge);overflow:hidden;width:100%}
-.pg i{display:block;height:100%;background:var(--edge)}
-.dw .pc{line-height:1.3}
-.dw.w{grid-column:1/-1;min-height:140px}
-.base{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:14px;align-items:center;font-family:inherit}
+.dw.w{grid-column:1/-1;min-height:104px}
+.base{width:100%;display:grid;grid-template-columns:1fr;gap:2px 12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:14px;align-items:center;font-family:inherit}
 .base b{font:600 1rem Prompt,sans-serif}.base small{color:var(--mute);font-size:.92rem}
-.base span{grid-row:1/3;grid-column:2;font:600 1rem Prompt,sans-serif}
 @media(max-width:339px){.cab{grid-template-columns:1fr}.dw{min-height:0}}
 </style>
 </head>
@@ -109,30 +100,27 @@ const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
 const title=n=>n==='0'?'ข้อมูลตั้งต้น: '+NAMES[0]:'หมวด '+n+' '+NAMES[n];
 const chip=s=>`<span class="st s${ST.indexOf(s)}">${esc(s||'ยังไม่ตรวจ')}</span>`;
 const lim=d=>d.access==='จำกัดสิทธิ์';
-function stat(a){const u=a.filter(d=>d.status!=='ไม่เกี่ยวข้อง'),h=u.filter(d=>d.status==='มีแล้ว').length;return{all:u.length,have:h,pc:u.length?Math.floor(h/u.length*100):0}}
 const row=(d,w)=>`<button class="it" data-c="${D.docs.indexOf(d)}"><span class="n">${esc(d.name)}</span>${chip(d.status)}<span class="m">${[w?title(d.drawer):'',d.code,d.owner,url(d.link)?'มีไฟล์':'',lim(d)?'จำกัดสิทธิ์':'',d.first?'เริ่มก่อน':''].filter(Boolean).map(esc).join(' · ')}</span></button>`;
 const FL=[['','ทั้งหมด'],['first','เริ่มก่อน'],...ST.slice(0,4).map(s=>[s,s])];
 const pass=d=>!flt||(flt==='first'?d.first&&!['มีแล้ว','ไม่เกี่ยวข้อง'].includes(d.status):(d.status||'ยังไม่ตรวจ')===flt);
 const chips=()=>`<div class="chips">${FL.map(([k,t])=>`<button data-f="${k}" aria-pressed="${flt===k}">${t}</button>`).join('')}</div>`;
 function draw(){
   const h=decodeURIComponent(location.hash.slice(1)),m=/^m([0-7])$/.exec(h),q=$('q').value.trim().toLowerCase(),v=$('v');
-  $('back').hidden=!(m||h==='all');document.body.classList.toggle('home',$('back').hidden);
-  $('ttl').textContent=m?title(m[1]):h==='all'?'เอกสารทั้งหมด':'AnesQ Smart';
+  $('back').hidden=!m;document.body.classList.toggle('home',$('back').hidden);
+  $('ttl').textContent=m?title(m[1]):'AnesQ Smart';
   let o=msg?`<p class="note" role="status">${esc(msg)}</p>`:'';
   if(q){
     const w=q.split(/\s+/),r=D.docs.filter(d=>(!m||d.drawer===m[1])&&w.every(x=>[d.code,d.name,d.folder,d.detail,d.owner,d.source].join(' ').toLowerCase().includes(x)));
     o+=`<p>พบ ${r.length} รายการ${m?' ในหมวดนี้':''}</p>`+(r.length?`<div class="list solo">${r.map(d=>row(d,!m)).join('')}</div>`:`<p class="emp">ไม่พบเอกสารที่ตรงกัน ลองใช้คำสั้นลง</p>`);
-  }else if(m||h==='all'){
+  }else if(m){
     const r=D.docs.filter(d=>(!m||d.drawer===m[1])&&pass(d)),g=new Map;
     r.forEach(d=>g.has(d.folder)?g.get(d.folder).push(d):g.set(d.folder,[d]));
     o+=chips()+([...g].map(([f,a])=>{const u=url(D.folders[f]);return`<section class="fd c${a[0].drawer%4}"><div class="tab"><h2>${esc(f)}</h2>${u?`<a href="${u}" target="_blank" rel="noopener">เปิดโฟลเดอร์</a>`:''}</div><div class="list">${a.map(d=>row(d)).join('')}</div></section>`}).join('')||`<p class="emp">ไม่มีเอกสารในสถานะนี้</p>`);
   }else{
-    const s=stat(D.docs),p=D.docs.filter(d=>d.first&&!['มีแล้ว','ไม่เกี่ยวข้อง'].includes(d.status)).length;
     o=`<div class="hero"><img src="icons/logo.webp" width="900" height="837" alt="AnesQ Smart เอกสารงานคุณภาพ 7 หมวด"></div>`+o;
-    const of=i=>stat(D.docs.filter(d=>d.drawer===String(i))),z=of(0);
-    o+=`<div class="sum"><b>${s.pc}%</b><span>พร้อมแล้ว ${s.have} จาก ${s.all} รายการ</span></div><div class="cab">`+NAMES.slice(1).map((n,k)=>{const i=k+1,t=of(i);return`<button class="dw d c${i%4}${i===7?' w':''}" data-m="${i}"><span class="no">${i}</span><span class="hd"></span><span class="nm">${n}</span><span class="pg"><i style="width:${t.pc}%"></i></span><small>มีแล้ว ${t.have}/${t.all}</small><span class="pc">${t.pc}%</span></button>`}).join('')+`</div><button class="base" data-m="0"><b>${NAMES[0]}</b><small>ข้อมูลตั้งต้นของทั้ง 7 หมวด · มีแล้ว ${z.have}/${z.all}</small><span>${z.pc}%</span></button><button class="lnk" data-p>ดูเอกสารที่ควรเริ่มก่อน ที่ยังไม่พร้อม ${p} รายการ</button>`;
+    o+='<div class="cab">'+NAMES.slice(1).map((n,k)=>{const i=k+1;return`<button class="dw d c${i%4}${i===7?' w':''}" data-m="${i}"><span class="no">${i}</span><span class="hd"></span><span class="nm">${n}</span></button>`}).join('')+`</div><button class="base" data-m="0"><b>${NAMES[0]}</b><small>ข้อมูลตั้งต้นของทั้ง 7 หมวด</small></button>`;
   }
-  if(D.at)o+=`<footer>ข้อมูลเมื่อ ${new Date(D.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</footer>`;
+  if(D.at&&(m||q))o+=`<footer>ข้อมูลเมื่อ ${new Date(D.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</footer>`;
   v.innerHTML=o;
 }
 function show(d){
@@ -148,7 +136,6 @@ document.addEventListener('click',e=>{
   if(e.target===$('dlg')||t?.classList.contains('x'))return $('dlg').close();
   if(!t)return;const s=t.dataset;
   if(s.m!==undefined){flt='';location.hash='m'+s.m}
-  else if(s.p!==undefined){flt='first';location.hash='all'}
   else if(s.f!==undefined){flt=s.f;draw()}
   else if(s.c!==undefined)show(D.docs[s.c]);
   else if(t.id==='back'){flt='';$('q').value='';location.hash=''}
