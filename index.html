@@ -174,7 +174,12 @@ async function load(){
   if(c?.docs)D=c;else try{D=await(await fetch('seed.json')).json()}catch{}
   draw();load();
 })();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator){
+  const up=()=>navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()});   // กลับเข้าแอปเมื่อไร ตรวจรุ่นใหม่ให้
+  $('ref').addEventListener('click',up);
+}
 </script>
 </body>
 </html>
