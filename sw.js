@@ -1,4 +1,4 @@
-const V='cabinet-v9';
+const V='cabinet-v10';
 const SHELL=['./','index.html','config.js','seed.json','manifest.webmanifest','icons/icon-192.png','icons/logo.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 // เมื่อมีรุ่นใหม่ ลบของเก่าแล้วเปิดหน้าที่ค้างอยู่ใหม่ให้เอง ผู้ใช้ไม่ต้องปิดเปิดแอป
