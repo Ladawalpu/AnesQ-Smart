@@ -65,6 +65,13 @@ dt{color:var(--mute);font-size:.9rem}dd{margin:0}
 .go.alt{background:#fff;color:var(--steel);border:1.5px solid var(--steel);margin-top:10px}
 .hint{color:var(--mute);font-size:.93rem;margin:8px 0 0}
 @media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+#doc{max-width:none;width:100%;height:100%;height:100dvh;max-height:none;margin:0;border-radius:0;overflow:hidden}
+#doc[open]{display:flex;flex-direction:column}
+.vb{display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--steel);color:#fff}
+.vb h2{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vb h2:focus{outline:0}
+.vb .x{position:static;flex:none}
+#doc iframe{flex:1;width:100%;min-height:0;border:0;background:#eef3f3}
+.vf{margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:.93rem;text-align:center;color:var(--mute)}.vf a{color:var(--steel);font-weight:700;display:inline-block;padding:8px 4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .home header{padding:env(safe-area-inset-top) 0 0;min-height:10px}.home header .in{display:none}
 .hero{margin:14px auto 0;padding:0 16px}
@@ -96,6 +103,7 @@ dt{color:var(--mute);font-size:.9rem}dd{margin:0}
 <section class="hero in" id="hero" hidden><div><img src="icons/logo.webp" width="900" height="837" alt="AnesQ Smart เอกสารงานคุณภาพ 7 หมวด"><div class="srch" id="srch"></div></div></section>
 <main class="in" id="v"></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<dialog id="doc" aria-labelledby="vt"></dialog>
 <script src="config.js"></script>
 <script>
 const NAMES=['ลักษณะสำคัญของงาน','การนำองค์กร','การวางแผนยุทธศาสตร์','ผู้ใช้บริการและผู้มีส่วนได้ส่วนเสีย','การวัด การวิเคราะห์ สารสนเทศและความรู้','การมุ่งเน้นทรัพยากรบุคคล','ระบบบริการพยาบาล','ผลลัพธ์การดำเนินงาน'];
@@ -106,6 +114,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
 const title=n=>n==='0'?'ข้อมูลตั้งต้น: '+NAMES[0]:'หมวด '+n+' '+NAMES[n];
 const chip=s=>`<span class="st s${ST.indexOf(s)}">${esc(s||'ยังไม่ตรวจ')}</span>`;
+// ไฟล์ Drive เปิดดูในแอปได้ด้วยหน้า /preview (ลิงก์ปกติจะเด้งไปแอป Google Drive) โฟลเดอร์และเว็บอื่นเปิดข้างนอกตามเดิม
+const pre=u=>{let m=/^https:\/\/drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|open\?(?:.*&)?id=)([\w-]+)/.exec(u||'');if(m)return`https://drive.google.com/file/d/${m[1]}/preview`;m=/^https:\/\/docs\.google\.com\/(document|spreadsheets|presentation)\/(?:u\/\d+\/)?d\/([\w-]{20,})/.exec(u||'');return m?`https://docs.google.com/${m[1]}/d/${m[2]}/preview`:''};
 const lim=d=>d.access==='จำกัดสิทธิ์';
 const row=(d,w)=>`<button class="it" data-c="${D.docs.indexOf(d)}"><span class="n">${esc(d.name)}</span>${chip(d.status)}<span class="m">${[w?title(d.drawer):'',d.code,d.owner,url(d.link)?'มีไฟล์':'',lim(d)?'จำกัดสิทธิ์':'',d.first?'เริ่มก่อน':''].filter(Boolean).map(esc).join(' · ')}</span></button>`;
 const FL=[['','ทั้งหมด'],['first','เริ่มก่อน'],...ST.slice(0,4).map(s=>[s,s])];
@@ -140,14 +150,21 @@ function draw(){
 function show(d){
   const f=(t,x)=>x?`<div><dt>${t}</dt><dd>${esc(x)}</dd></div>`:'',u=url(d.link),e=D.sheet&&d.gid!==undefined?esc(`${D.sheet}/edit#gid=${d.gid}&range=D${d.row}:H${d.row}`):'';
   $('dlg').innerHTML=`<div class="sh"><button class="x">ปิด</button><h2 id="dt" tabindex="-1" autofocus>${esc(d.name)}</h2>${chip(d.status)}
-  ${u?`<a class="go" href="${u}" target="_blank" rel="noopener">เปิดเอกสาร</a>${lim(d)?`<p class="hint">เปิดได้เฉพาะบัญชี Google ที่ได้รับสิทธิ์${d.owner?' หากเปิดไม่ได้ ติดต่อ '+esc(d.owner):''}</p>`:''}`:`<p class="hint">ยังไม่ได้วางลิงก์ไฟล์</p>`}
+  ${u?`<a class="go" href="${u}" target="_blank" rel="noopener"${pre(d.link)&&!lim(d)?` data-v="${D.docs.indexOf(d)}"`:''}>เปิดเอกสาร</a>${lim(d)?`<p class="hint">เปิดได้เฉพาะบัญชี Google ที่ได้รับสิทธิ์${d.owner?' หากเปิดไม่ได้ ติดต่อ '+esc(d.owner):''}</p>`:''}`:`<p class="hint">ยังไม่ได้วางลิงก์ไฟล์</p>`}
   ${e?`<a class="go alt" href="${e}" target="_blank" rel="noopener">แก้สถานะหรือวางลิงก์</a><p class="hint">แก้ได้เฉพาะผู้ที่ได้รับสิทธิ์แก้ไขใน Google Sheet</p>`:''}
   <dl>${f('รหัส',d.code)+f('แฟ้ม',d.folder)+f('เนื้อหาที่ควรมี',d.detail)+f('ผู้รับผิดชอบ',d.owner)+f('ระดับการเข้าถึง',d.access)+f('ใช้ตอบ A D L I',d.adli)+f('รอบทบทวน / จัดเก็บ',d.cycle)+f('แหล่งข้อมูล',d.source)+f('ที่มาในมาตรฐานเล่ม 9',d.ref)+f('ปรับปรุงล่าสุด',d.updated)}</dl></div>`;
   $('dlg').showModal();$('dlg').scrollTop=0;
 }
+function view(d){
+  $('doc').innerHTML=`<div class="vb"><h2 id="vt" tabindex="-1" autofocus>${esc(d.name)}</h2><button class="x">ปิด</button></div><iframe src="${pre(d.link)}" title="${esc(d.name)}" allow="fullscreen"></iframe><p class="vf">เปิดไม่ขึ้นหรือต้องลงชื่อเข้าใช้ <a href="${url(d.link)}" target="_blank" rel="noopener">เปิดใน Google Drive</a></p>`;
+  $('doc').showModal();
+}
+$('doc').addEventListener('close',()=>{$('doc').innerHTML=''});
 document.addEventListener('click',e=>{
+  const w=e.target.closest('a[data-v]');
+  if(w){e.preventDefault();return view(D.docs[w.dataset.v])}
   const t=e.target.closest('button');
-  if(e.target===$('dlg')||t?.classList.contains('x'))return $('dlg').close();
+  if(e.target===$('dlg')||t?.classList.contains('x'))return (t?t.closest('dialog'):$('dlg')).close();
   if(!t)return;const s=t.dataset;
   if(s.m!==undefined){flt='';location.hash='m'+s.m}
   else if(s.f!==undefined){flt=s.f;draw()}
@@ -156,7 +173,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='ref')load();
 });
 $('q').addEventListener('input',draw);
-addEventListener('hashchange',()=>{$('dlg').open&&$('dlg').close();draw();scrollTo(0,0)});
+addEventListener('hashchange',()=>{$('doc').open&&$('doc').close();$('dlg').open&&$('dlg').close();draw();scrollTo(0,0)});
 async function load(){
   if(busy)return;busy=true;
   if(!API){msg='ตัวอย่างโครงสร้างตู้ ยังไม่ได้เชื่อมกับ Google Sheet';busy=false;return draw()}
