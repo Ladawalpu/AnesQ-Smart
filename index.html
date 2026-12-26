@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AnesQ Smart เอกสารงานคุณภาพ 7 หมวด</title>
+<meta name="theme-color" content="#0b766f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="AnesQ Smart">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#0b766f;--steel2:#2fcab2;--edge:#0c1b3a;--bg:#f1f9f8;--card:#fff;--ink:#0f1d3a;--mute:#4c6170;--line:#cfe3df;--manila:#ffdc5c;--manila2:#e0a100;--handle:#f47b3a;--ok:#166b45;--okb:#d8f3e3;--fix:#7a4b00;--fixb:#ffedc2;--no:#a8291f;--nob:#fde0db;--gr:#44566a;--grb:#e3eaee;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+h1,h2,h3,.d,button{font-family:Prompt,Sarabun,"Noto Sans Thai",system-ui,sans-serif}
+button{font-size:1rem;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f47b3a;outline-offset:2px}
+header{background:var(--steel);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+.in{max-width:760px;margin:auto}
+.bar{display:flex;align-items:center;gap:8px}
+header h1{font-size:1.15rem;font-weight:600;margin:0;flex:1;line-height:1.35}
+.ib{background:none;border:0;min-width:44px;height:44px;border-radius:10px;color:#fff;display:grid;place-items:center;margin:-4px}
+.ib svg{width:24px;height:24px}
+.q{width:100%;margin-top:10px;height:46px;border:0;border-radius:10px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+main{padding:14px 16px}
+.note{background:var(--fixb);color:#5c4000;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:.95rem}
+.sum{display:flex;gap:16px;align-items:baseline;margin:2px 0 12px;flex-wrap:wrap}
+.sum b{font:600 1.9rem/1 Prompt,sans-serif}
+.sum span{color:var(--mute)}
+.lnk{background:none;border:0;padding:8px 0;color:var(--steel);text-decoration:underline;text-underline-offset:3px;font-family:inherit}
+/* ตัวตู้ */
+.c0{--a:#ffe684;--b:#ffd54a;--e:#d99a00}.c1{--a:#cda9f2;--b:#b385e6;--e:#7d4fb8}.c2{--a:#93d8ff;--b:#62bff7;--e:#1f7fc0}.c3{--a:#ffc0d2;--b:#ff9cb9;--e:#d2577f}
+.cab{background:var(--edge);padding:8px;border:7px solid #08a79c;outline:2.5px solid var(--edge);outline-offset:-1px;border-radius:14px;display:grid;gap:7px}
+.dw{border:0;text-align:left;width:100%;background:linear-gradient(var(--a),var(--b));box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 var(--e);color:var(--ink);border-radius:6px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;min-height:84px}
+.lab{background:#fffdf4;color:var(--ink);border-radius:4px;padding:6px 10px;border:1.5px solid var(--edge);font-weight:600;line-height:1.35;justify-self:start}
+.dw small{font:.9rem Sarabun,sans-serif;color:var(--ink)}
+.hd{width:50px;height:18px;border-radius:6px;background:linear-gradient(#ff9a5c,var(--handle));border:2px solid var(--edge);justify-self:end}
+.pc{font-weight:600;justify-self:end}
+/* แฟ้ม */
+.fd{margin:0 0 14px}
+.tab{background:linear-gradient(var(--a),var(--b));border:1px solid var(--e);border-bottom:0;border-radius:10px 10px 0 0;padding:9px 12px;display:flex;gap:8px;align-items:center}
+.tab h2{font-size:1rem;font-weight:600;margin:0;flex:1;line-height:1.4}
+.tab a{color:var(--ink);font-weight:600;white-space:nowrap;padding:6px 0}
+.list{background:var(--card);border:1px solid var(--line);border-radius:0 0 10px 10px;overflow:hidden}
+.solo{border-radius:10px}
+.it{display:grid;grid-template-columns:1fr auto;gap:3px 10px;width:100%;background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:12px;font-family:inherit;line-height:1.45}
+.it:first-child{border-top:0}
+.it .n{font-weight:600}
+.it .m{grid-column:1/-1;color:var(--mute);font-size:.9rem}
+.st{font-size:.85rem;font-weight:600;border-radius:20px;padding:2px 10px;white-space:nowrap;align-self:start;background:var(--grb);color:var(--gr)}
+.s1{background:var(--okb);color:var(--ok)}.s2{background:var(--fixb);color:var(--fix)}.s3{background:var(--nob);color:var(--no)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px;scrollbar-width:none}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:22px;min-height:44px;padding:0 15px;white-space:nowrap;font-family:inherit}
+.chips [aria-pressed=true]{background:var(--steel);color:#fff;border-color:var(--steel)}
+.emp{color:var(--mute);padding:24px 4px}
+footer{color:var(--mute);font-size:.9rem;margin-top:16px}
+dialog{border:0;padding:0;width:100%;max-width:620px;margin:auto auto 0;border-radius:16px 16px 0 0;max-height:88dvh;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(12,27,58,.55)}
+.sh{padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sh h2{font-size:1.15rem;margin:0 44px 8px 0;line-height:1.45}
+.x{position:absolute;right:10px;top:12px;color:var(--ink)}
+dl{margin:14px 0 0;display:grid;gap:10px}
+dt{color:var(--mute);font-size:.9rem}dd{margin:0}
+.go{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:10px;background:var(--steel);color:#fff;text-decoration:none;font:600 1rem Prompt,sans-serif;margin-top:14px}
+.go.alt{background:#fff;color:var(--steel);border:1.5px solid var(--steel);margin-top:10px}
+.hint{color:var(--mute);font-size:.93rem;margin:8px 0 0}
+@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.home header .in{display:flex;align-items:center;gap:10px}.home .bar{order:2}.home .bar h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.home .q{margin:0}
+.home header{padding-bottom:12px}
+.hero{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 0;margin:0 0 16px;text-align:center}
+.hero img{width:min(72%,300px);height:auto;display:block;margin:auto}
+.cab{grid-template-columns:1fr 1fr}
+.dw{grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto auto;min-height:166px;padding:12px;gap:8px;border-radius:8px;align-items:start}
+.dw .no{font:600 1.9rem/1 Prompt,sans-serif;background:#fffdf4;border:2px solid var(--edge);border-radius:8px;width:46px;height:44px;display:grid;place-items:center}
+.dw .hd{align-self:center}
+.dw .nm{grid-column:1/-1;font-weight:600;line-height:1.4}
+.pg{grid-column:1/-1;height:8px;border-radius:5px;background:#fffdf4;border:1.5px solid var(--edge);overflow:hidden;width:100%}
+.pg i{display:block;height:100%;background:var(--edge)}
+.dw .pc{line-height:1.3}
+.dw.w{grid-column:1/-1;min-height:140px}
+.base{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:14px;align-items:center;font-family:inherit}
+.base b{font:600 1rem Prompt,sans-serif}.base small{color:var(--mute);font-size:.92rem}
+.base span{grid-row:1/3;grid-column:2;font:600 1rem Prompt,sans-serif}
+@media(max-width:339px){.cab{grid-template-columns:1fr}.dw{min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="bar"><button class="ib" id="back" hidden aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="ttl"></h1>
+  <button class="ib" id="ref" aria-label="โหลดข้อมูลล่าสุด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button></div>
+  <input class="q" id="q" type="search" placeholder="ค้นหาเอกสาร แฟ้ม หรือผู้รับผิดชอบ" aria-label="ค้นหา">
+</div></header>
+<main class="in" id="v"></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="config.js"></script>
+<script>
+const NAMES=['ลักษณะสำคัญของงาน','การนำองค์กร','การวางแผนยุทธศาสตร์','ผู้ใช้บริการและผู้มีส่วนได้ส่วนเสีย','การวัด การวิเคราะห์ สารสนเทศและความรู้','การมุ่งเน้นทรัพยากรบุคคล','ระบบบริการพยาบาล','ผลลัพธ์การดำเนินงาน'];
+const ST=['ยังไม่ตรวจ','มีแล้ว','ต้องปรับปรุง','ยังไม่มี','ไม่เกี่ยวข้อง'],KEY='anes-cabinet-data';
+const $=s=>document.getElementById(s),API=(window.CABINET_API||'').trim();
+let D={docs:[],folders:{}},msg='',busy=false,flt='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const title=n=>n==='0'?'ข้อมูลตั้งต้น: '+NAMES[0]:'หมวด '+n+' '+NAMES[n];
+const chip=s=>`<span class="st s${ST.indexOf(s)}">${esc(s||'ยังไม่ตรวจ')}</span>`;
+const lim=d=>d.access==='จำกัดสิทธิ์';
+function stat(a){const u=a.filter(d=>d.status!=='ไม่เกี่ยวข้อง'),h=u.filter(d=>d.status==='มีแล้ว').length;return{all:u.length,have:h,pc:u.length?Math.floor(h/u.length*100):0}}
+const row=(d,w)=>`<button class="it" data-c="${D.docs.indexOf(d)}"><span class="n">${esc(d.name)}</span>${chip(d.status)}<span class="m">${[w?title(d.drawer):'',d.code,d.owner,url(d.link)?'มีไฟล์':'',lim(d)?'จำกัดสิทธิ์':'',d.first?'เริ่มก่อน':''].filter(Boolean).map(esc).join(' · ')}</span></button>`;
+const FL=[['','ทั้งหมด'],['first','เริ่มก่อน'],...ST.slice(0,4).map(s=>[s,s])];
+const pass=d=>!flt||(flt==='first'?d.first&&!['มีแล้ว','ไม่เกี่ยวข้อง'].includes(d.status):(d.status||'ยังไม่ตรวจ')===flt);
+const chips=()=>`<div class="chips">${FL.map(([k,t])=>`<button data-f="${k}" aria-pressed="${flt===k}">${t}</button>`).join('')}</div>`;
+function draw(){
+  const h=decodeURIComponent(location.hash.slice(1)),m=/^m([0-7])$/.exec(h),q=$('q').value.trim().toLowerCase(),v=$('v');
+  $('back').hidden=!(m||h==='all');document.body.classList.toggle('home',$('back').hidden);
+  $('ttl').textContent=m?title(m[1]):h==='all'?'เอกสารทั้งหมด':'AnesQ Smart';
+  let o=msg?`<p class="note" role="status">${esc(msg)}</p>`:'';
+  if(q){
+    const w=q.split(/\s+/),r=D.docs.filter(d=>(!m||d.drawer===m[1])&&w.every(x=>[d.code,d.name,d.folder,d.detail,d.owner,d.source].join(' ').toLowerCase().includes(x)));
+    o+=`<p>พบ ${r.length} รายการ${m?' ในหมวดนี้':''}</p>`+(r.length?`<div class="list solo">${r.map(d=>row(d,!m)).join('')}</div>`:`<p class="emp">ไม่พบเอกสารที่ตรงกัน ลองใช้คำสั้นลง</p>`);
+  }else if(m||h==='all'){
+    const r=D.docs.filter(d=>(!m||d.drawer===m[1])&&pass(d)),g=new Map;
+    r.forEach(d=>g.has(d.folder)?g.get(d.folder).push(d):g.set(d.folder,[d]));
+    o+=chips()+([...g].map(([f,a])=>{const u=url(D.folders[f]);return`<section class="fd c${a[0].drawer%4}"><div class="tab"><h2>${esc(f)}</h2>${u?`<a href="${u}" target="_blank" rel="noopener">เปิดโฟลเดอร์</a>`:''}</div><div class="list">${a.map(d=>row(d)).join('')}</div></section>`}).join('')||`<p class="emp">ไม่มีเอกสารในสถานะนี้</p>`);
+  }else{
+    const s=stat(D.docs),p=D.docs.filter(d=>d.first&&!['มีแล้ว','ไม่เกี่ยวข้อง'].includes(d.status)).length;
+    o=`<div class="hero"><img src="icons/logo.webp" width="900" height="837" alt="AnesQ Smart เอกสารงานคุณภาพ 7 หมวด"></div>`+o;
+    const of=i=>stat(D.docs.filter(d=>d.drawer===String(i))),z=of(0);
+    o+=`<div class="sum"><b>${s.pc}%</b><span>พร้อมแล้ว ${s.have} จาก ${s.all} รายการ</span></div><div class="cab">`+NAMES.slice(1).map((n,k)=>{const i=k+1,t=of(i);return`<button class="dw d c${i%4}${i===7?' w':''}" data-m="${i}"><span class="no">${i}</span><span class="hd"></span><span class="nm">${n}</span><span class="pg"><i style="width:${t.pc}%"></i></span><small>มีแล้ว ${t.have}/${t.all}</small><span class="pc">${t.pc}%</span></button>`}).join('')+`</div><button class="base" data-m="0"><b>${NAMES[0]}</b><small>ข้อมูลตั้งต้นของทั้ง 7 หมวด · มีแล้ว ${z.have}/${z.all}</small><span>${z.pc}%</span></button><button class="lnk" data-p>ดูเอกสารที่ควรเริ่มก่อน ที่ยังไม่พร้อม ${p} รายการ</button>`;
+  }
+  if(D.at)o+=`<footer>ข้อมูลเมื่อ ${new Date(D.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</footer>`;
+  v.innerHTML=o;
+}
+function show(d){
+  const f=(t,x)=>x?`<div><dt>${t}</dt><dd>${esc(x)}</dd></div>`:'',u=url(d.link),e=D.sheet&&d.gid!==undefined?esc(`${D.sheet}/edit#gid=${d.gid}&range=D${d.row}:H${d.row}`):'';
+  $('dlg').innerHTML=`<div class="sh"><button class="ib x" aria-label="ปิด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="dt">${esc(d.name)}</h2>${chip(d.status)}
+  ${u?`<a class="go" href="${u}" target="_blank" rel="noopener">เปิดเอกสาร</a>${lim(d)?`<p class="hint">เปิดได้เฉพาะบัญชี Google ที่ได้รับสิทธิ์${d.owner?' หากเปิดไม่ได้ ติดต่อ '+esc(d.owner):''}</p>`:''}`:`<p class="hint">ยังไม่ได้วางลิงก์ไฟล์</p>`}
+  ${e?`<a class="go alt" href="${e}" target="_blank" rel="noopener">แก้สถานะหรือวางลิงก์</a><p class="hint">แก้ได้เฉพาะผู้ที่ได้รับสิทธิ์แก้ไขใน Google Sheet</p>`:''}
+  <dl>${f('รหัส',d.code)+f('แฟ้ม',d.folder)+f('เนื้อหาที่ควรมี',d.detail)+f('ผู้รับผิดชอบ',d.owner)+f('ระดับการเข้าถึง',d.access)+f('ใช้ตอบ A D L I',d.adli)+f('รอบทบทวน / จัดเก็บ',d.cycle)+f('แหล่งข้อมูล',d.source)+f('ที่มาในมาตรฐานเล่ม 9',d.ref)+f('ปรับปรุงล่าสุด',d.updated)}</dl></div>`;
+  $('dlg').showModal();$('dlg').scrollTop=0;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');
+  if(e.target===$('dlg')||t?.classList.contains('x'))return $('dlg').close();
+  if(!t)return;const s=t.dataset;
+  if(s.m!==undefined){flt='';location.hash='m'+s.m}
+  else if(s.p!==undefined){flt='first';location.hash='all'}
+  else if(s.f!==undefined){flt=s.f;draw()}
+  else if(s.c!==undefined)show(D.docs[s.c]);
+  else if(t.id==='back'){flt='';$('q').value='';location.hash=''}
+  else if(t.id==='ref')load();
+});
+$('q').addEventListener('input',draw);
+addEventListener('hashchange',()=>{$('dlg').open&&$('dlg').close();draw();scrollTo(0,0)});
+async function load(){
+  if(busy)return;busy=true;
+  if(!API){msg='ตัวอย่างโครงสร้างตู้ ยังไม่ได้เชื่อมกับ Google Sheet';busy=false;return draw()}
+  msg=D.live?'กำลังโหลดข้อมูลล่าสุด':'กำลังโหลดข้อมูลจาก Google Sheet';draw();
+  const c=new AbortController,k=setTimeout(()=>c.abort(),30000);
+  try{
+    const r=await(await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now(),{signal:c.signal})).json();
+    if(!r.ok||!Array.isArray(r.docs))throw Error(r.error||'');
+    D={...r,folders:r.folders||{},live:1};msg='';
+    try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}
+  }catch{msg=D.live?'โหลดข้อมูลล่าสุดไม่ได้ กำลังแสดงข้อมูลที่บันทึกไว้ก่อนหน้า':'โหลดข้อมูลจาก Google Sheet ไม่ได้ กำลังแสดงเฉพาะโครงสร้างตู้ สถานะจึงยังไม่ใช่ข้อมูลจริง'}
+  clearTimeout(k);busy=false;draw();
+}
+(async()=>{
+  let c=null;if(API)try{c=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(c?.docs)D=c;else try{D=await(await fetch('seed.json')).json()}catch{}
+  draw();load();
+})();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
