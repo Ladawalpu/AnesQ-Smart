@@ -114,7 +114,8 @@ let D={docs:[],folders:{}},msg='',busy=false,flt='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
 const title=n=>n==='0'?'ข้อมูลตั้งต้น: '+NAMES[0]:'หมวด '+n+' '+NAMES[n];
-const chip=s=>`<span class="st s${ST.indexOf(s)}">${esc(s||'ยังไม่ตรวจ')}</span>`;
+// ค่าเริ่มต้นในชีตยังเป็น "ยังไม่ตรวจ" (สูตรและตัวกรองใช้คำนี้) แต่ป้ายในแอปแสดงว่า "สถานะ"
+const chip=s=>`<span class="st s${ST.indexOf(s)}">${esc(!s||s===ST[0]?'สถานะ':s)}</span>`;
 // ไฟล์ Drive เปิดดูในแอปได้ด้วยหน้า /preview (ลิงก์ปกติจะเด้งไปแอป Google Drive) โฟลเดอร์และเว็บอื่นเปิดข้างนอกตามเดิม
 const pre=u=>{let m=/^https:\/\/drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|open\?(?:.*&)?id=)([\w-]+)/.exec(u||'');if(m)return`https://drive.google.com/file/d/${m[1]}/preview`;m=/^https:\/\/docs\.google\.com\/(document|spreadsheets|presentation)\/(?:u\/\d+\/)?d\/([\w-]{20,})/.exec(u||'');return m?`https://docs.google.com/${m[1]}/d/${m[2]}/preview`:''};
 const lim=d=>d.access==='จำกัดสิทธิ์';
