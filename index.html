@@ -72,6 +72,8 @@ dt{color:var(--mute);font-size:.9rem}dd{margin:0}
 .vb .x{position:static;flex:none}
 #doc iframe{flex:1;width:100%;min-height:0;border:0;background:#eef3f3}
 .vf{margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:.93rem;text-align:center;color:var(--mute)}.vf a{color:var(--steel);font-weight:700;display:inline-block;padding:8px 4px}
+/* สีเดียวกับลิ้นชักแต่เข้มขึ้นให้อ่านออกบนพื้นขาว */
+.hf{font-weight:700}.f0{color:#8a6100}.f1{color:#6b3fa8}.f2{color:#1566a8}.f3{color:#b8305f}
 .fst{display:block;color:var(--steel);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .home header{padding:env(safe-area-inset-top) 0 0;min-height:10px}.home header .in{display:none}
@@ -121,7 +123,7 @@ const pre=u=>{let m=/^https:\/\/drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|op
 const lim=d=>d.access==='จำกัดสิทธิ์';
 // ● ในชีต: ข้อที่ใช้ตอบ A เป็นเอกสารแนวทาง ข้อที่เหลือ (D L I) เป็นหลักฐานหรือข้อมูล
 const must=d=>/A/.test(d.adli||'')?'Approach ต้องมีก่อน':'หลักฐาน ต้องมีก่อน';
-const row=(d,w)=>`<button class="it" data-c="${D.docs.indexOf(d)}"><span class="n">${esc(d.name)}</span>${chip(d.status)}<span class="m">${[w?title(d.drawer):'',d.code,d.owner,url(d.link)?'มีไฟล์':'',lim(d)?'จำกัดสิทธิ์':''].filter(Boolean).map(esc).join(' · ')}${d.first?`<b class="fst">${must(d)}</b>`:''}</span></button>`;
+const row=(d,w)=>`<button class="it" data-c="${D.docs.indexOf(d)}"><span class="n">${esc(d.name)}</span>${chip(d.status)}<span class="m">${[w?title(d.drawer):'',d.code,d.owner].filter(Boolean).map(esc).concat(url(d.link)?`<b class="hf f${d.drawer%4}">มีไฟล์</b>`:[],lim(d)?'จำกัดสิทธิ์':[]).join(' · ')}${d.first?`<b class="fst">${must(d)}</b>`:''}</span></button>`;
 const FL=[['','ทั้งหมด'],['first','ต้องมีก่อน'],...ST.slice(0,4).map(s=>[s,s])];
 const pass=d=>!flt||(flt==='first'?d.first&&!['มีแล้ว','ไม่เกี่ยวข้อง'].includes(d.status):(d.status||'ยังไม่ตรวจ')===flt);
 const chips=()=>`<div class="chips">${FL.map(([k,t])=>`<button data-f="${k}" aria-pressed="${flt===k}">${t}</button>`).join('')}</div>`;
