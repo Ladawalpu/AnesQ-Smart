@@ -72,6 +72,7 @@ dt{color:var(--mute);font-size:.9rem}dd{margin:0}
 .vb .x{position:static;flex:none}
 #doc iframe{flex:1;width:100%;min-height:0;border:0;background:#eef3f3}
 .vf{margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:.93rem;text-align:center;color:var(--mute)}.vf a{color:var(--steel);font-weight:700;display:inline-block;padding:8px 4px}
+.fst{display:block;color:var(--steel);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .home header{padding:env(safe-area-inset-top) 0 0;min-height:10px}.home header .in{display:none}
 .hero{margin:14px auto 0;padding:0 16px}
@@ -117,8 +118,10 @@ const chip=s=>`<span class="st s${ST.indexOf(s)}">${esc(s||'ยังไม่�
 // ไฟล์ Drive เปิดดูในแอปได้ด้วยหน้า /preview (ลิงก์ปกติจะเด้งไปแอป Google Drive) โฟลเดอร์และเว็บอื่นเปิดข้างนอกตามเดิม
 const pre=u=>{let m=/^https:\/\/drive\.google\.com\/(?:file\/(?:u\/\d+\/)?d\/|open\?(?:.*&)?id=)([\w-]+)/.exec(u||'');if(m)return`https://drive.google.com/file/d/${m[1]}/preview`;m=/^https:\/\/docs\.google\.com\/(document|spreadsheets|presentation)\/(?:u\/\d+\/)?d\/([\w-]{20,})/.exec(u||'');return m?`https://docs.google.com/${m[1]}/d/${m[2]}/preview`:''};
 const lim=d=>d.access==='จำกัดสิทธิ์';
-const row=(d,w)=>`<button class="it" data-c="${D.docs.indexOf(d)}"><span class="n">${esc(d.name)}</span>${chip(d.status)}<span class="m">${[w?title(d.drawer):'',d.code,d.owner,url(d.link)?'มีไฟล์':'',lim(d)?'จำกัดสิทธิ์':'',d.first?'เริ่มก่อน':''].filter(Boolean).map(esc).join(' · ')}</span></button>`;
-const FL=[['','ทั้งหมด'],['first','เริ่มก่อน'],...ST.slice(0,4).map(s=>[s,s])];
+// ● ในชีต: ข้อที่ใช้ตอบ A เป็นเอกสารแนวทาง ข้อที่เหลือ (D L I) เป็นหลักฐานหรือข้อมูล
+const must=d=>/A/.test(d.adli||'')?'Approach ต้องมีก่อน':'หลักฐาน ต้องมีก่อน';
+const row=(d,w)=>`<button class="it" data-c="${D.docs.indexOf(d)}"><span class="n">${esc(d.name)}</span>${chip(d.status)}<span class="m">${[w?title(d.drawer):'',d.code,d.owner,url(d.link)?'มีไฟล์':'',lim(d)?'จำกัดสิทธิ์':''].filter(Boolean).map(esc).join(' · ')}${d.first?`<b class="fst">${must(d)}</b>`:''}</span></button>`;
+const FL=[['','ทั้งหมด'],['first','ต้องมีก่อน'],...ST.slice(0,4).map(s=>[s,s])];
 const pass=d=>!flt||(flt==='first'?d.first&&!['มีแล้ว','ไม่เกี่ยวข้อง'].includes(d.status):(d.status||'ยังไม่ตรวจ')===flt);
 const chips=()=>`<div class="chips">${FL.map(([k,t])=>`<button data-f="${k}" aria-pressed="${flt===k}">${t}</button>`).join('')}</div>`;
 // หน้าโฮมวางช่องค้นหาใต้โลโก้ หน้าอื่นอยู่บนแถบหัว ย้ายเฉพาะตอนเปลี่ยนหน้าเพื่อไม่ให้แป้นพิมพ์ปิด
